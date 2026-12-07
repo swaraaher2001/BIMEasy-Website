@@ -123,50 +123,17 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="hero-visual relative mx-auto flex w-full max-w-[570px] items-center justify-center"
+      <motion.div
+        className="hero-full-visual"
+        initial={{ opacity: 0, y: 28, scale: .97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: .85, delay: .2, ease: [ .22, 1, .36, 1 ] }}
       >
-        <div className="hero-building-orbit absolute left-1/2 top-[44%] aspect-square w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
-        <div className="hero-visual__halo absolute inset-8 rounded-full blur-3xl"></div>
-        <div className="hero-visual__frame relative w-full overflow-hidden">
-          <img 
-            className="hero-building relative z-[1] block w-full object-contain" 
-            src={`${import.meta.env.BASE_URL}bim2.png`}
-            alt="Glass office building representing a BIM model"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-        <div className="hero-time-saved absolute -bottom-2 right-0 z-10 flex h-[132px] w-[132px] flex-col items-center justify-center rounded-full">
-          <span className="text-3xl font-bold">85%</span><span className="text-[9px]">Time Saved</span>
-        </div>
-      </motion.div>
-
-      <motion.div className="hero-dashboard relative z-10 grid gap-5" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .25 }}>
-        <div className="hero-dashboard-card hero-model-card rounded-[24px] p-6 sm:p-7">
-          <div className="hero-card-label mb-3 flex items-center justify-between"><span>Modeling Tools</span><span className="hero-card-arrow">↗</span></div>
-          <div className="hero-star-wrap"><Star className="hero-star" fill="currentColor" strokeWidth={0} /></div>
-          <div className="hero-model-title">Automate the repetitive</div>
-          <p className="hero-card-muted mb-4 text-sm">Fast, consistent Revit workflows</p>
-          <div className="hero-bars" aria-hidden="true">{[36, 52, 42, 62, 76, 54, 70, 48, 38].map((height, index) => <span key={index} style={{ height: `${height}px` }} />)}</div>
-        </div>
-        <div className="hero-dashboard-card hero-team-card rounded-[24px] p-6 sm:p-7">
-          <div className="hero-card-label mb-4 flex items-center justify-between"><span>Team Productivity</span><span className="hero-card-arrow">↗</span></div>
-          <a href="#toolkit" className="hero-explore">Explore tools <span>›</span></a>
-          <div className="hero-productivity">
-            <span className="hero-productivity__bubble hero-productivity__bubble--nine">9%</span>
-            <span className="hero-productivity__bubble hero-productivity__bubble--twentyone">21%</span>
-            <span className="hero-productivity__bubble hero-productivity__bubble--main">85%</span>
-          </div>
-          <div className="hero-metrics"><div><strong>40+</strong><span>Hours saved</span></div><div><strong>1 click</strong><span>Batch export</span></div><div><strong>100%</strong><span>Revit native</span></div></div>
-        </div>
-        <div className="hero-dashboard-card hero-status-card rounded-[24px] p-6 sm:p-7">
-          <div className="hero-card-label mb-3 flex items-center justify-between"><span>Workflow Status</span><span className="hero-card-arrow">↗</span></div>
-          <div className="flex items-center gap-2 text-sm"><span className="h-2 w-2 rounded-full bg-sky-400" /><span>All systems ready</span></div>
-          <p className="hero-card-muted mt-1 pl-4 text-xs">Built for your Revit workflow</p>
-        </div>
+        <img
+          className="hero-full-image"
+          src={`${import.meta.env.BASE_URL}Isometric Blueprint Building Concept (1).png`}
+          alt="BIMEasy Revit tools, team productivity, and workflow dashboard"
+        />
       </motion.div>
     </div>
     <a href="#features" className="hero-scroll absolute bottom-5 left-10 z-10 hidden items-center gap-2 text-[9px] font-bold uppercase tracking-[.15em] sm:flex">Scroll to explore <span aria-hidden="true">↓</span></a>

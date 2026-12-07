@@ -58,7 +58,20 @@ export default function TutorialShowcase() {
         </div>
 
         <div className="tutorial-showcase__visual">
-          <img src={`${import.meta.env.BASE_URL}learn1.jpg`} alt="BIMEasy learning and Revit tutorials" />
+          <a
+            className="tutorial-showcase__video-link"
+            href="https://www.youtube.com/watch?v=ErEQGY0mHvo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch the BIMEasy tutorial on YouTube (opens in a new tab)"
+          >
+            <img
+              src="https://img.youtube.com/vi/ErEQGY0mHvo/hqdefault.jpg"
+              alt=""
+              loading="lazy"
+            />
+            <span className="tutorial-showcase__play" aria-hidden="true">▶</span>
+          </a>
           <div className="tutorial-showcase__info-card" aria-live="polite">
             <span className="tutorial-showcase__book-icon"><BookOpen size={19} /></span>
             <small>{activeLesson.category}</small>
