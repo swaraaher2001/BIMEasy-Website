@@ -131,7 +131,7 @@ const Hero = () => {
       >
         <img
           className="hero-full-image"
-          src={`${import.meta.env.BASE_URL}Isometric Blueprint Building Concept (1).png`}
+          src={`${import.meta.env.BASE_URL}Isometric Blueprint Stack and Modular Building (1).png`}
           alt="BIMEasy Revit tools, team productivity, and workflow dashboard"
         />
       </motion.div>
