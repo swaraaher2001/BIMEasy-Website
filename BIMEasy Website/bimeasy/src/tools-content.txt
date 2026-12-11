@@ -1,0 +1,94 @@
+BIMEasy Tools Content  
+
+
+In real models, slabs meet beams, walls meet columns, and framing crosses partitions dozens—or hundreds—of times over. Doing those joins by hand, and flipping cut orders when the wrong element takes the bite, eats up hours before a single sheet is printed.  
+
+<<Videos>>
+
+Join Geometry turns repetitive cleanup into a repeatable rule. You define Primary and Secondary category pairs—such as Floors with Structural Framing, Structural Columns with Walls, or Structural Framing with Walls—and use the one-click <-> swap control whenever cut priority needs to reverse (SwitchJoinOrder). Save distinct rule sets for different standards, like Concrete Shell or Interior Partitions, and run them across selected elements, the active view, or the full project. Under the hood, 3D bounding-box checks pre-filter candidates so large Revit 2023–2026 models stay fast and responsive.
+- Why It Matters on the Job: Clean section and elevation cuts without double lines, accurate concrete/masonry volume deductions for BOQs, and firm-wide consistency without re-explaining rules every week.
+
+
+Modelers frequently draw tall columns, shafts, and walls across multiple stories first to move fast in early modeling. Later, floor-by-floor schedules, pour sequences, and slab-drop conditions require each vertical run to respect level boundaries. 
+
+<<Videos>>
+
+Split Column divides structural columns, architectural columns, and walls at chosen project levels inside a single transaction. Pick exact levels from an elevation-sorted checklist, toggle wall and column splitting independently, and dial in top and base offsets in millimeters for slab drops, finishes, or joints—while keeping the original top offset on the top-most segment. You can run it on selected elements (or interactive picks), the active view, or the whole project, and BIMEasy automatically selects the newly created pieces so you can inspect, tag, or assign parameters right away.
+- Why It Matters on the Job: Accurate floor-wise concrete volumes, rebar tracking, formwork takeoffs, and 4D construction sequencing without tedious copy-constrain edits.  
+
+
+Assigning marks like B-01, B-02, B-03 one by one through the Properties palette breaks rhythm—especially when a skipped element or mis-click forces you to backtrack. 
+
+<<Videos>>
+
+Sequential Numbering lets you set up your scheme once and click elements directly inside the Revit viewport to populate any editable parameter—including Mark, Comments, Description, or project/shared parameters. Choose Numerical (with optional zero-padding like 001), Alphabetical (A, B, C... Z, AA, AB...), or Roman numerals, paired with custom prefixes, suffixes, start numbers (+ / - steppers), and increment steps. If you click the wrong item, double-click it in the viewport to clear its value and rewind the counter automatically, or press ESC anytime to pause, adjust settings, and resume.
+- Why It Matters on the Job: Fast, uniform numbering across structural framing, doors, MEP equipment, and precast elements with zero skipped numbers or frustrating undo loops.
+
+
+On busy floor plans, RCPs, and framing sheets, an untagged door, beam, or piece of equipment can easily slip past a quick visual scan—only to surface during tender or construction review. 
+
+<<Videos>>
+
+Tagless Elements scans the active Revit view for visible 3D model elements without an attached Independent Tag and organizes them in a searchable Category → Family/Type tree with live missing counts. Tri-state checkboxes let you select whole categories or specific types for targeted cleanup. From there, Show selects and zooms to checked items, Isolate temporarily isolates them in the view, and Display Report exports a .txt log of categories, types, and missing tag counts.
+- Why It Matters on the Job: Replaces slow manual eye-balling with a fast pre-issue audit so critical annotations aren't missed on deliverable sheets. 
+
+
+
+When multiple team members work in a shared model or revisit crowded plans, the same element can end up tagged more than once—creating visual clutter and conflicting callouts on site. 
+
+<<Videos>>
+
+Double Tags inspects all Independent Tags in the active view, counts tag references per model element, and flags anything with two or more tags. Each flagged item displays its name, Revit Element ID, category group, and exact tag count (2, 3, and up), complete with live search and selection checkboxes. You can jump straight to culprits using Show, focus on them with Isolate, or export a .txt report listing Element IDs and tag counts.
+- Why It Matters on the Job: Keeps structural framing, MEP layouts, and workshared sheets clean and unambiguous before drawings go out.
+
+
+Few things hurt drawing credibility faster than a ? or blank tag appearing on an issued PDF—usually caused by an unpopulated parameter or broken tag formula hiding behind the scenes. 
+
+<<Videos>>
+
+Empty Tags checks live tag text across tag categories in the active view to catch ? placeholders, empty strings, or whitespace. Results are grouped by tag category along with each tag's Revit Element ID, filterable via search and multi-select checkboxes. Use Show to select and zoom to problematic tags, Isolate to view them on their own, or Display Report to generate a .txt QA punchlist.
+- Why It Matters on the Job: Protects sheet polish and helps teams trace missing parameters—such as Mark, Type Mark, or Fire Rating—before publishing. 
+
+
+Checking which sheets belong to a specific revision often means opening dozens of sheets or setting up temporary schedules—slowing down coordination and submittal sign-offs. 
+
+<<Videos>>
+
+Revision Manager brings project revisions together into a single overview ordered by sequence number, showing date, description, total sheet count, affected sheet numbers and names, and the revision number on each sheet (GetRevisionNumberOnSheet). Rows can stay compact or expand to show per-sheet details, and double-clicking any sheet inside an expanded revision closes the dialog and opens that sheet directly in Revit—whether numbering is per-project or per-sheet.
+- Why It Matters on the Job: Makes verifying revisions or addenda fast and direct, letting leads spot gaps and jump straight to the exact sheet in seconds. 
+
+
+Exporting sheets and views across multiple formats and renaming every file to match project or client conventions can turn submittal prep into a long, error-prone routine. 
+
+<<Videos>>
+
+Batch Export publishes selected Revit sheets and views to PDF, DWG, or both at once, with optional /PDF and /DWG subfolders. Choose individual PDFs or a combined package ({ProjectNumber}_{Date}_Combined_Export) in Color, Black & White, or Grayscale, and apply native Revit DWG export setups. Build reusable naming presets from clickable tokens like {SheetNumber}, {SheetName}, {ProjectNumber}, {Date}, or model parameters with live preview, filter by sheet sets or search, and track progress with overwrite warnings and cancellation support.
+- Why It Matters on the Job: Cuts submittal prep from hours to minutes while supporting ISO 19650 or client naming standards consistently across drops.
+
+
+Standard Revit schedules keep categories separate, which makes combining multi-category quantities or building structured summary tables with custom calculations awkward when models keep evolving. 
+
+<<Videos>>
+
+Multi Category Report combines parameters from multiple categories side-by-side in a project-specific dashboard and interactive report editor. Group or merge rows across levels, phases, families, worksets, or categories—including merging levels like Foundation and Stilt—and filter with 12 operators. Add category columns with unit conversions (length, area, volume) and aggregations, editable manual columns (like rates or wastage), calculated [Column Name] formulas, and an expandable bottom summary grid with fx aggregates/formulas, exporting to .xlsx or Landscape A4 vector PDFs and saving shareable .json presets.
+- Why It Matters on the Job: Consolidates cross-category takeoffs in one place and lets teams refresh quantities after model updates—or share .json templates across the firm—without rebuilding spreadsheets from scratch. 
+
+
+
+Project managers, estimators, lighting designers, and procurement leads often need to review or update parameter data in Excel without needing Revit open or risking accidental model damage. 
+
+<<Videos>>
+
+Schedulink provides a two-mode launchpad for exporting and importing Revit parameters via formatted .xlsx files. Export any model category—including Rooms, Areas, and MEP Spaces—with searchable [Instance] and [Type] parameters, optional filters, and a live preview grid, generating styled Excel sheets with locked Element IDs and auto-fitted columns. On import, a visual diff screen compares Excel values against live Revit values (Modified, Unchanged, read-only skipped, not found, or invalid type) with batch checkboxes and Revit Group handling (AllowVaryBetweenGroups and failure pre-processing).
+- Why It Matters on the Job: Lets non-Revit collaborators edit specs or schedules in Excel while giving BIM teams clear side-by-side verification and group-safe roundtrips before committing changes. 
+
+
+Waiting on manual license resets when switching between an office workstation, home PC, or site laptop—or struggling to get a trial running during evaluation—slows teams down. 
+
+<<Videos>>
+
+Manage License gives users a clear, in-app hub inside Revit to start a 14-day full-feature trial using email and phone registration or manage an active license. Seats use hardware fingerprinting with cloud verification, and self-service seat release lets users free up a machine seat directly inside Revit (complete with password visibility toggle and Forgot Password? support) under one installation covering Revit 2023–2026.
+- Why It Matters on the Job: Hybrid and remote BIM pros can move seats between machines in under 30 seconds, and BIM managers can onboard teams onto trials quickly.
+
+
+  

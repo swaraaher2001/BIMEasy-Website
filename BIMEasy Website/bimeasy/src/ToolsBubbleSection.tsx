@@ -17,20 +17,28 @@ import {
   X,
 } from 'lucide-react';
 import './tools-bubbles.css';
+import pastedToolsContent from './tools-content.txt?raw';
 
-const tools = [
-  { name: 'Join Geometry', category: 'Modeling Tools', Icon: Layers, colors: ['#78B7E4', '#B9D9EF'], description: 'Rule-based bulk element joining with cut-order control.', idealUsers: 'Structural and Architectural Modelers, BIM Coordinators' },
-  { name: 'Split Column', category: 'Modeling Tools', Icon: CopyPlus, colors: ['#9CC9E8', '#D3E7F5'], description: 'Split columns and walls by level, with offset controls.', idealUsers: 'Structural Engineers, Concrete/Formwork Modelers' },
-  { name: 'Sequential Numbering', category: 'Modeling Tools', Icon: Hash, colors: ['#86BDE3', '#C4DFF2'], description: 'Click to number elements in Numerical, Alpha, or Roman styles.', idealUsers: 'Structural Engineers, MEP Teams, Architectural Detailers' },
-  { name: 'Tagless Elements', category: 'QA & QC', Icon: Search, colors: ['#A9D0EB', '#D7E9F5'], description: 'Detect, locate, and report untagged model elements in the active view.', idealUsers: 'BIM Coordinators, Architects, Documentation Leads' },
-  { name: 'Double Tags', category: 'QA & QC', Icon: CopyPlus, colors: ['#78B7E4', '#D3E7F5'], description: 'Find elements tagged more than once in the active view.', idealUsers: 'QA/QC Auditors, Drafting Managers' },
-  { name: 'Empty Tags', category: 'QA & QC', Icon: FileCheck, colors: ['#9CC9E8', '#C4DFF2'], description: 'Find blank or unresolved (?) tags before PDF or DWG issue.', idealUsers: 'Project Architects, QA/QC Leads' },
-  { name: 'Revision Manager', category: 'Reports & Exports', Icon: Layers, colors: ['#B9D9EF', '#E2F0F8'], description: 'Manage a cross-sheet revision matrix and navigate between sheets instantly.', idealUsers: 'Document Controllers, Project Managers' },
-  { name: 'Batch Export', category: 'Reports & Exports', Icon: Download, colors: ['#86BDE3', '#D7E9F5'], description: 'Publish PDFs and DWGs simultaneously with custom token-based naming.', idealUsers: 'All Revit Users, CAD/BIM Managers, Submittal Teams' },
-  { name: 'Multi Category Report', category: 'Reports & Exports', Icon: Activity, colors: ['#78B7E4', '#C4DFF2'], description: 'Create multi-category BOQ/takeoff reports with an Excel-style summary and PDF/XLSX export.', idealUsers: 'Quantity Surveyors, Estimators, BIM Managers' },
-  { name: 'Schedulink', category: 'Reports & Exports', Icon: FileText, colors: ['#A9D0EB', '#E2F0F8'], description: 'Export parameters to Excel both ways, preview differences, and safely import changes into Revit.', idealUsers: 'BIM Coordinators, Data Managers, Project Engineers' },
-  { name: 'Manage License', category: 'License', Icon: ShieldCheck, colors: ['#9CC9E8', '#D7E9F5'], description: 'Activate the 14-day free trial, check license status, and transfer a seat yourself.', idealUsers: 'Individual Users, IT & BIM Administrators' },
+const toolCards = [
+  { name: 'Join Geometry', category: 'Modeling Tools', Icon: Layers, colors: ['#78B7E4', '#B9D9EF'], idealUsers: 'Structural and Architectural Modelers, BIM Coordinators' },
+  { name: 'Split Column', category: 'Modeling Tools', Icon: CopyPlus, colors: ['#9CC9E8', '#D3E7F5'], idealUsers: 'Structural Engineers, Concrete/Formwork Modelers' },
+  { name: 'Sequential Numbering', category: 'Modeling Tools', Icon: Hash, colors: ['#86BDE3', '#C4DFF2'], idealUsers: 'Structural Engineers, MEP Teams, Architectural Detailers' },
+  { name: 'Tagless Elements', category: 'QA & QC', Icon: Search, colors: ['#A9D0EB', '#D7E9F5'], idealUsers: 'BIM Coordinators, Architects, Documentation Leads' },
+  { name: 'Double Tags', category: 'QA & QC', Icon: CopyPlus, colors: ['#78B7E4', '#D3E7F5'], idealUsers: 'QA/QC Auditors, Drafting Managers' },
+  { name: 'Empty Tags', category: 'QA & QC', Icon: FileCheck, colors: ['#9CC9E8', '#C4DFF2'], idealUsers: 'Project Architects, QA/QC Leads' },
+  { name: 'Revision Manager', category: 'Reports & Exports', Icon: Layers, colors: ['#B9D9EF', '#E2F0F8'], idealUsers: 'Document Controllers, Project Managers' },
+  { name: 'Batch Export', category: 'Reports & Exports', Icon: Download, colors: ['#86BDE3', '#D7E9F5'], idealUsers: 'All Revit Users, CAD/BIM Managers, Submittal Teams' },
+  { name: 'Multi Category Report', category: 'Reports & Exports', Icon: Activity, colors: ['#78B7E4', '#C4DFF2'], idealUsers: 'Quantity Surveyors, Estimators, BIM Managers' },
+  { name: 'Schedulink', category: 'Reports & Exports', Icon: FileText, colors: ['#A9D0EB', '#E2F0F8'], idealUsers: 'BIM Coordinators, Data Managers, Project Engineers' },
+  { name: 'Manage License', category: 'License', Icon: ShieldCheck, colors: ['#9CC9E8', '#D7E9F5'], idealUsers: 'Individual Users, IT & BIM Administrators' },
 ];
+
+const contentParagraphs = pastedToolsContent.split(/\r?\n[ \t]*\r?\n+/).slice(1);
+const tools = toolCards.map((tool, index) => ({
+  ...tool,
+  intro: contentParagraphs[index * 3],
+  description: contentParagraphs[index * 3 + 2],
+}));
 
 const bubbleSizes = [124, 100, 132, 96, 116, 104, 128, 92, 120, 108, 112];
 const bubbleRadii = [1, .94, 1, .93, 1, .95, 1, .93, 1, .94, .97];
@@ -124,6 +132,41 @@ export default function ToolsBubbleSection() {
     };
   }, [activeIndex]);
 
+  useEffect(() => {
+    if (activeIndex === null) return undefined;
+    const root = document.querySelector<HTMLElement>('.tbm__body');
+    if (!root) return undefined;
+    root.scrollTop = 0;
+    const updateScale = () => {
+      const shrink = Math.min(root.scrollTop / 800, 1) * 0.04;
+      root.style.setProperty('--content-scale', String(1 - shrink));
+    };
+    updateScale();
+    root.addEventListener('scroll', updateScale, { passive: true });
+    return () => root.removeEventListener('scroll', updateScale);
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (activeIndex === null) return undefined;
+    const root = document.querySelector<HTMLElement>('.tbm__body');
+    if (!root) return undefined;
+    const revealItems = Array.from(root.querySelectorAll<HTMLElement>('.tbm__reveal'));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    revealItems.forEach((item, index) => {
+      item.classList.remove('is-visible');
+      item.style.setProperty('--reveal-index', String(index));
+    });
+    if (prefersReducedMotion) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+    }, { root, threshold: .08, rootMargin: '0px 0px -8% 0px' });
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [activeIndex]);
+
   const setByOffset = (offset: number) => setActiveIndex(((activeIndex ?? 0) + offset + tools.length) % tools.length);
   const dockSize = typeof window === 'undefined' ? 100 : (window.innerWidth < 700 ? 72 : Math.min(132, Math.max(76, window.innerWidth * .086)));
 
@@ -146,20 +189,32 @@ export default function ToolsBubbleSection() {
             </button>
           ))}
         </div>
+
       </section>
 
       {createPortal(
         <div className={`tbm${activeTool ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-labelledby="tbm-text" aria-hidden={!activeTool}>
           <div className="tbm__bg" onClick={() => setActiveIndex(null)} />
-          <button className="tbm__orb" type="button" aria-label="Close details" onClick={() => setActiveIndex(null)}><span className="tb-orb" /></button>
+          <div className="tbm__orb" aria-hidden="true"><span className="tb-orb" /></div>
           <button className="tbm__close" type="button" aria-label="Close details" onClick={() => setActiveIndex(null)}><X /></button>
           {activeTool && <>
             <div className="tbm__body">
-              <p className="tbm__text" id="tbm-text"><b>{activeTool.name}</b> {activeTool.description}</p>
-              <p className="tbm__audience"><b>Ideal users:</b> {activeTool.idealUsers}</p>
+              <div className="tbm__content">
+              <p className="tbm__intro tbm__reveal">{activeTool.intro}</p>
+              <div className="tbm__video tbm__reveal">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/ErEQGY0mHvo?rel=0"
+                  title={`${activeTool.name} BIMEasy tutorial video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <p className="tbm__text tbm__reveal" id="tbm-text">{activeTool.description}</p>
               <div className="tbm__meta"><span className="tbm__chip">{activeTool.category}</span><Link className="tbm__link" to="/pricing">Explore plans <span aria-hidden="true">↗</span></Link></div>
+              </div>
             </div>
-            <div className="tbm__card"><img src={`${import.meta.env.BASE_URL}bim2.png`} alt={`${activeTool.name} Revit workflow preview`} /></div>
+            <div className="tbm__scroll-fade" aria-hidden="true" />
           </>}
           <div className="tbm__dock">
             {tools.map(({ name, Icon, colors }, index) => {
