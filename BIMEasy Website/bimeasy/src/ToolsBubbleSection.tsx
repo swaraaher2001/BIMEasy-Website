@@ -60,7 +60,7 @@ export default function ToolsBubbleSection() {
     let orbitRx = 0;
     let orbitRy = 0;
     let orbitItems: HTMLElement[] = [];
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const orbitStart = performance.now();
     const placeOrbit = (rotation = 0) => {
       orbitItems.forEach((button, index) => {
         const fraction = index / tools.length + bubbleShifts[index] / 360 + rotation;
@@ -100,7 +100,7 @@ export default function ToolsBubbleSection() {
       placeOrbit();
     };
     const animateOrbit = (timestamp: number) => {
-      if (orbitWidth >= 700 && !reducedMotion && !orbitPausedRef.current) placeOrbit(timestamp / 36000);
+      if (orbitWidth >= 700 && !orbitPausedRef.current) placeOrbit((timestamp - orbitStart) / 30000);
       orbitFrame = window.requestAnimationFrame(animateOrbit);
     };
     layout();
