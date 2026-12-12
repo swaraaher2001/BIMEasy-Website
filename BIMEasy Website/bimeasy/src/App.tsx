@@ -74,7 +74,7 @@ export const Navbar = () => {
     </div>
     <button className={`mobile-nav-backdrop${mobileMenuOpen ? ' is-open' : ''}`} type="button" aria-label="Close navigation menu" onClick={closeMobileMenu} />
     <div id="mobile-navigation" className={`mobile-nav-panel${mobileMenuOpen ? ' is-open' : ''}`} aria-hidden={!mobileMenuOpen}>
-      <div className="mobile-nav-panel__heading"><span>Menu</span><button type="button" aria-label="Close navigation menu" onClick={closeMobileMenu}><X size={21} /></button></div>
+      <div className="mobile-nav-panel__heading"><span>Menu</span></div>
       <a href="#" onClick={closeMobileMenu}>Features</a>
       <a href="#" onClick={closeMobileMenu}>Tutorial</a>
       <Link to="/download" onClick={closeMobileMenu}>Download</Link>
