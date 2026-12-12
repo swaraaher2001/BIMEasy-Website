@@ -81,13 +81,26 @@ export default function ToolsBubbleSection() {
       orbitRx = Math.max(0, Math.min(width * .42, width / 2 - maxBubble / 2 - (width < 700 ? 12 : 14)));
       orbitRy = Math.max(0, height / 2 - maxBubble / 2 - (width < 700 ? 22 : 34));
       orbitItems = Array.from(cloud.querySelectorAll<HTMLElement>('.tb-item'));
+      if (width < 700) {
+        const scatteredPoints: [number, number][] = [
+          [21, 11], [76, 8], [46, 26], [87, 36], [14, 44],
+          [65, 48], [31, 59], [83, 67], [15, 79], [58, 84], [39, 89],
+        ];
+        orbitItems.forEach((button, index) => {
+          const [x, y] = scatteredPoints[index];
+          button.style.left = `${width * x / 100}px`;
+          button.style.top = `${height * y / 100}px`;
+          button.style.setProperty('--size', `${Math.round(bubbleSizes[index] * scale)}px`);
+        });
+        return;
+      }
       orbitItems.forEach((button, index) => {
         button.style.setProperty('--size', `${Math.round(bubbleSizes[index] * scale)}px`);
       });
       placeOrbit();
     };
     const animateOrbit = (timestamp: number) => {
-      if (!reducedMotion && !orbitPausedRef.current) placeOrbit(timestamp / 36000);
+      if (orbitWidth >= 700 && !reducedMotion && !orbitPausedRef.current) placeOrbit(timestamp / 36000);
       orbitFrame = window.requestAnimationFrame(animateOrbit);
     };
     layout();
