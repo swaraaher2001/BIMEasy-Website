@@ -224,7 +224,9 @@ export default function ToolsBubbleSection() {
               const variables = {
                 '--glow': `${colors[0]}88`, '--c1': colors[0],
                 '--x': `${offset * dockSize * (window.innerWidth < 700 ? 1.28 : 1.6)}px`,
-                '--y': `${(offset === 0 ? -.2 : .42) * dockSize}px`,
+                // Raise the selected icon and its neighbours into a shallow arc
+                // so every round symbol stays fully visible above the viewport edge.
+                '--y': `${-(.62 + .12 * (4 - Math.min(offset * offset, 4))) * dockSize}px`,
                 '--s': offset === 0 ? 1 : .84,
                 '--o': Math.abs(offset) <= 2 ? 1 : 0,
               } as CSSProperties;
