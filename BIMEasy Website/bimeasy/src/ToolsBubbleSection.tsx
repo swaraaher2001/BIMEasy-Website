@@ -44,63 +44,54 @@ const bubbleSizes = [124, 100, 132, 96, 116, 104, 128, 92, 120, 108, 112];
 const bubbleRadii = [1, .94, 1, .93, 1, .95, 1, .93, 1, .94, .97];
 const bubbleShifts = [0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0];
 
-function ellipseAt(rx: number, ry: number) {
-  const points: [number, number][] = [];
-  const lengths = [0];
-  const steps = 720;
-  for (let step = 0; step <= steps; step += 1) {
-    const angle = -Math.PI / 2 + (step / steps) * Math.PI * 2;
-    points.push([Math.cos(angle) * rx, Math.sin(angle) * ry]);
-    if (step) lengths.push(lengths[step - 1] + Math.hypot(points[step][0] - points[step - 1][0], points[step][1] - points[step - 1][1]));
-  }
-  return (fraction: number): [number, number] => {
-    const target = (((fraction % 1) + 1) % 1) * lengths[steps];
-    let index = 0;
-    while (index < steps && lengths[index] < target) index += 1;
-    return points[index];
-  };
-}
-
 export default function ToolsBubbleSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isIn, setIsIn] = useState(false);
   const cloudRef = useRef<HTMLDivElement | null>(null);
+  const orbitPausedRef = useRef(false);
   const activeTool = activeIndex === null ? null : tools[activeIndex];
 
   useEffect(() => {
     const cloud = cloudRef.current;
     if (!cloud) return undefined;
+    let orbitFrame = 0;
+    let orbitWidth = 0;
+    let orbitHeight = 0;
+    let orbitRx = 0;
+    let orbitRy = 0;
+    let orbitItems: HTMLElement[] = [];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const placeOrbit = (rotation = 0) => {
+      orbitItems.forEach((button, index) => {
+        const fraction = index / tools.length + bubbleShifts[index] / 360 + rotation;
+        const angle = -Math.PI / 2 + fraction * Math.PI * 2;
+        const x = Math.cos(angle) * orbitRx * bubbleRadii[index];
+        const y = Math.sin(angle) * orbitRy * bubbleRadii[index];
+        button.style.left = `${orbitWidth / 2 + x}px`;
+        button.style.top = `${orbitHeight / 2 + y}px`;
+      });
+    };
     const layout = () => {
       const width = cloud.clientWidth;
       const height = cloud.clientHeight;
       const scale = Math.max(.5, Math.min(1, width / 1100));
       const maxBubble = Math.max(...bubbleSizes) * scale;
-      if (width < 700) {
-        const scatteredPoints: [number, number][] = [
-          [21, 11], [76, 8], [46, 26], [87, 36], [14, 44],
-          [65, 48], [31, 59], [83, 67], [15, 79], [58, 84], [39, 89],
-        ];
-        cloud.querySelectorAll<HTMLElement>('.tb-item').forEach((button, index) => {
-          const [x, y] = scatteredPoints[index];
-          button.style.left = `${width * x / 100}px`;
-          button.style.top = `${height * y / 100}px`;
-          button.style.setProperty('--size', `${Math.round(bubbleSizes[index] * scale)}px`);
-        });
-        return;
-      }
-      const rx = width < 700
-        ? Math.min(width * .43, width / 2 - maxBubble / 2 - 12)
-        : Math.min(width * .42, width / 2 - maxBubble / 2 - 14);
-      const ry = height / 2 - maxBubble / 2 - (width < 700 ? 22 : 34);
-      const pointAt = ellipseAt(rx, ry);
-      cloud.querySelectorAll<HTMLElement>('.tb-item').forEach((button, index) => {
-        const [x, y] = pointAt(index / tools.length + bubbleShifts[index] / 360);
-        button.style.left = `${width / 2 + x * bubbleRadii[index]}px`;
-        button.style.top = `${height / 2 + y * bubbleRadii[index]}px`;
+      orbitWidth = width;
+      orbitHeight = height;
+      orbitRx = Math.max(0, Math.min(width * .42, width / 2 - maxBubble / 2 - (width < 700 ? 12 : 14)));
+      orbitRy = Math.max(0, height / 2 - maxBubble / 2 - (width < 700 ? 22 : 34));
+      orbitItems = Array.from(cloud.querySelectorAll<HTMLElement>('.tb-item'));
+      orbitItems.forEach((button, index) => {
         button.style.setProperty('--size', `${Math.round(bubbleSizes[index] * scale)}px`);
       });
+      placeOrbit();
+    };
+    const animateOrbit = (timestamp: number) => {
+      if (!reducedMotion && !orbitPausedRef.current) placeOrbit(timestamp / 36000);
+      orbitFrame = window.requestAnimationFrame(animateOrbit);
     };
     layout();
+    orbitFrame = window.requestAnimationFrame(animateOrbit);
     const resizeObserver = new ResizeObserver(layout);
     resizeObserver.observe(cloud);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -111,6 +102,7 @@ export default function ToolsBubbleSection() {
     }, { threshold: .2 });
     intersectionObserver.observe(cloud);
     return () => {
+      window.cancelAnimationFrame(orbitFrame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     };
@@ -182,7 +174,7 @@ export default function ToolsBubbleSection() {
         <div ref={cloudRef} className={`tb__cloud${isIn ? ' is-in' : ''}`}>
           <div className="tb__orb-wrap" aria-hidden="true"><div className="tb__orb-par"><div className="tb__orb-pop"><span className="tb-orb tb__orb" /></div></div></div>
           {tools.map(({ name, category, Icon, colors }, index) => (
-            <button className="tb-item" key={name} type="button" aria-label={`${name} — ${category}. Open details`} onClick={() => setActiveIndex(index)}>
+            <button className="tb-item" key={name} type="button" aria-label={`${name} — ${category}. Open details`} onMouseEnter={() => { orbitPausedRef.current = true; }} onMouseLeave={() => { orbitPausedRef.current = false; }} onFocus={() => { orbitPausedRef.current = true; }} onBlur={() => { orbitPausedRef.current = false; }} onClick={() => setActiveIndex(index)}>
               <span className="tb-par"><span className="tb-pop" style={{ '--i': index } as CSSProperties}><span className="tb-float" style={{ '--dur': `${5 + (index % 4) * .9}s`, '--delay': `${-index * .7}s` } as CSSProperties}>
                 <span className="tb-halo" style={{ '--glow': `${colors[0]}88` } as CSSProperties} /><span className="tb-sphere" style={{ '--glow': `${colors[0]}88`, '--c1': colors[0] } as CSSProperties}><Icon aria-hidden="true" /></span><span className="tb-name">{name}</span>
               </span></span></span>
