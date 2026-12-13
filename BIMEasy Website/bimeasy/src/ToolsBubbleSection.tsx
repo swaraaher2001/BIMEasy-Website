@@ -183,7 +183,7 @@ export default function ToolsBubbleSection() {
         </div>
 
         <div ref={cloudRef} className={`tb__cloud${isIn ? ' is-in' : ''}`}>
-          <div className="tb__orb-wrap" aria-hidden="true"><div className="tb__orb-par"><div className="tb__orb-pop"><span className="tb-orb tb__orb"><img className="tb__brand-logo" src="/logo.png" alt="" /></span></div></div></div>
+          <div className="tb__orb-wrap" aria-hidden="true"><div className="tb__orb-par"><div className="tb__orb-pop"><span className="tb-orb tb__orb"><img className="tb__brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" /></span></div></div></div>
           {tools.map(({ name, category, Icon, colors }, index) => (
             <button className="tb-item" key={name} type="button" aria-label={`${name} — ${category}. Open details`} onMouseEnter={() => { orbitPausedRef.current = true; }} onMouseLeave={() => { orbitPausedRef.current = false; }} onFocus={() => { orbitPausedRef.current = true; }} onBlur={() => { orbitPausedRef.current = false; }} onClick={() => setActiveIndex(index)}>
               <span className="tb-par"><span className="tb-pop" style={{ '--i': index } as CSSProperties}><span className="tb-float" style={{ '--dur': `${5 + (index % 4) * .9}s`, '--delay': `${-index * .7}s` } as CSSProperties}>
@@ -200,7 +200,7 @@ export default function ToolsBubbleSection() {
           <div className="tbm__bg" onClick={() => setActiveIndex(null)} />
           {activeTool && <>
             <button className="tbm__back-logo" type="button" aria-label="Back to tools" onClick={() => setActiveIndex(null)}>
-              <span className="tb-orb"><img src="/logo.png" alt="" /></span>
+              <span className="tb-orb"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /></span>
             </button>
             <div className="tbm__header"><div className="tbm__title-tab">{activeTool.name}</div></div>
           </>}
