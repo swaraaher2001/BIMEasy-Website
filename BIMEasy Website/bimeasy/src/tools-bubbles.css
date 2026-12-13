@@ -167,7 +167,7 @@
   background:var(--ink);color:#fff;text-decoration:none;transition:transform .2s;
 }
 .tbm__link:hover{transform:translateY(-1px)}
-.tbm__scroll-fade{position:fixed;left:0;right:0;bottom:0;height:112px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.94));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tbm__scroll-fade{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.84));-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
 
 .tbm__dock{position:fixed;left:50%;bottom:0;width:0;height:0;z-index:8;isolation:isolate}
 .tbm__dot{
