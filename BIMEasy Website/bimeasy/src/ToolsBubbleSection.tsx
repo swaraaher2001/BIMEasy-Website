@@ -13,8 +13,6 @@ import {
   Layers,
   Search,
   ShieldCheck,
-  WandSparkles,
-  X,
 } from 'lucide-react';
 import './tools-bubbles.css';
 import pastedToolsContent from './tools-content.txt?raw';
@@ -100,7 +98,7 @@ export default function ToolsBubbleSection() {
       placeOrbit();
     };
     const animateOrbit = (timestamp: number) => {
-      if (orbitWidth >= 700 && !orbitPausedRef.current) placeOrbit((timestamp - orbitStart) / 30000);
+      if (orbitWidth >= 700 && !orbitPausedRef.current) placeOrbit((timestamp - orbitStart) / 120000);
       orbitFrame = window.requestAnimationFrame(animateOrbit);
     };
     layout();
@@ -185,7 +183,7 @@ export default function ToolsBubbleSection() {
         </div>
 
         <div ref={cloudRef} className={`tb__cloud${isIn ? ' is-in' : ''}`}>
-          <div className="tb__orb-wrap" aria-hidden="true"><div className="tb__orb-par"><div className="tb__orb-pop"><span className="tb-orb tb__orb" /></div></div></div>
+          <div className="tb__orb-wrap" aria-hidden="true"><div className="tb__orb-par"><div className="tb__orb-pop"><span className="tb-orb tb__orb"><img className="tb__brand-logo" src="/logo.png" alt="" /></span></div></div></div>
           {tools.map(({ name, category, Icon, colors }, index) => (
             <button className="tb-item" key={name} type="button" aria-label={`${name} — ${category}. Open details`} onMouseEnter={() => { orbitPausedRef.current = true; }} onMouseLeave={() => { orbitPausedRef.current = false; }} onFocus={() => { orbitPausedRef.current = true; }} onBlur={() => { orbitPausedRef.current = false; }} onClick={() => setActiveIndex(index)}>
               <span className="tb-par"><span className="tb-pop" style={{ '--i': index } as CSSProperties}><span className="tb-float" style={{ '--dur': `${5 + (index % 4) * .9}s`, '--delay': `${-index * .7}s` } as CSSProperties}>
@@ -200,8 +198,12 @@ export default function ToolsBubbleSection() {
       {createPortal(
         <div className={`tbm${activeTool ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-labelledby="tbm-text" aria-hidden={!activeTool}>
           <div className="tbm__bg" onClick={() => setActiveIndex(null)} />
-          <div className="tbm__orb" aria-hidden="true"><span className="tb-orb" /></div>
-          <button className="tbm__close" type="button" aria-label="Close details" onClick={() => setActiveIndex(null)}><X /></button>
+          {activeTool && <>
+            <button className="tbm__back-logo" type="button" aria-label="Back to tools" onClick={() => setActiveIndex(null)}>
+              <span className="tb-orb"><img src="/logo.png" alt="" /></span>
+            </button>
+            <div className="tbm__header"><div className="tbm__title-tab">{activeTool.name}</div></div>
+          </>}
           {activeTool && <>
             <div className="tbm__body">
               <div className="tbm__content">
@@ -231,7 +233,7 @@ export default function ToolsBubbleSection() {
                 '--x': `${offset * dockSize * (window.innerWidth < 700 ? 1.28 : 1.6)}px`,
                 // Raise the selected icon and its neighbours into a shallow arc
                 // so every round symbol stays fully visible above the viewport edge.
-                '--y': `${-(.62 + .12 * (4 - Math.min(offset * offset, 4))) * dockSize}px`,
+                '--y': `${-(.62 + .12 * (4 - Math.min(offset * offset, 4))) * dockSize + 14}px`,
                 '--s': offset === 0 ? 1 : .84,
                 '--o': Math.abs(offset) <= 2 ? 1 : 0,
               } as CSSProperties;
