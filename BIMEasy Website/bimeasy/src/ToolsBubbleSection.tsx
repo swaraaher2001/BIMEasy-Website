@@ -207,6 +207,7 @@ export default function ToolsBubbleSection() {
           {activeTool && <>
             <div className="tbm__body">
               <div className="tbm__content">
+              <h1 className="tbm__page-title tbm__reveal">{activeTool.name}</h1>
               <p className="tbm__intro tbm__reveal">{activeTool.intro}</p>
               <div className="tbm__video tbm__reveal">
                 <iframe
